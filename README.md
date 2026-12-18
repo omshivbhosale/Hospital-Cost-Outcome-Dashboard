@@ -57,7 +57,7 @@ cd IMSE_586_Project_Code
 jupyter nbconvert --to notebook --execute main_notebook.ipynb   # or open it in Jupyter
 ```
 
-To launch the dashboard, run `train.py` first (it writes `data/processed_data.csv`), then open `IMSE_586_Project_Code/dashoard.ipynb` and run all cells.
+To launch the dashboard, run `train.py` first (it writes `data/processed_data.csv`), then open `IMSE_586_Project_Code/dashboard.ipynb` and run all cells.
 
 ## My role
 Team of 3 (IMSE 586 Big Data Analytics & Visualization). Contributed to data ingestion/merging, feature engineering, modeling, and the dashboard.
