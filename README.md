@@ -5,6 +5,8 @@
 **Stack:** Python · pandas · scikit-learn · Random Forest · Plotly Dash · Matplotlib/Seaborn
 **Domain:** Healthcare · Big Data · Predictive modeling · Visual analytics
 
+![Dashboard: filters, key figures and readmission charts for 2,499 rated hospitals](images/dashboard.png)
+
 ---
 
 ## Problem
@@ -52,12 +54,19 @@ The relationship is associational: these features describe who a hospital treats
 
 ```bash
 pip install -r requirements.txt
-python train.py                              # rebuilds features, trains, writes results/ and the model
-cd IMSE_586_Project_Code
-jupyter nbconvert --to notebook --execute main_notebook.ipynb   # or open it in Jupyter
+python train.py            # rebuilds features, trains, writes results/, models/ and the dashboard's data
+python app/dashboard.py    # opens on http://127.0.0.1:8050
 ```
 
-To launch the dashboard, run `train.py` first (it writes `data/processed_data.csv`), then open `IMSE_586_Project_Code/dashboard.ipynb` and run all cells.
+## Project structure
+
+```
+train.py                  data merge, features, model comparison, final model
+app/dashboard.py          Plotly Dash dashboard
+notebooks/                first exploration, cost features only
+data/                     the three CMS files
+models/  results/         saved model, metrics, feature importance
+```
 
 ## My role
-Team of 3 (IMSE 586 Big Data Analytics & Visualization). Contributed to data ingestion/merging, feature engineering, modeling, and the dashboard.
+Graduate team project, 3 people. I contributed to data ingestion/merging, feature engineering, modeling, and the dashboard.

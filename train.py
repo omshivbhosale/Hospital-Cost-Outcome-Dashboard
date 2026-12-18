@@ -7,7 +7,7 @@ readmission group) are excluded for the same reason.
 
 Run from the repository root:  python train.py
 Writes: results/metrics.json, results/feature_importance.csv,
-        IMSE_586_Project_Code/best_model.pkl, data/processed_data.csv
+        models/best_model.pkl, data/processed_data.csv
 """
 import json
 from pathlib import Path
@@ -122,7 +122,7 @@ def main():
     X_full = df[full_num].join(cats)
     y = df[TARGET]
 
-    idx_train, idx_test = train_test_split(df.index, test_size=0.2, random_state=SEED)
+    idx_train, idx_test = train_test_split(df.index.to_numpy(), test_size=0.2, random_state=SEED)
     cv = KFold(5, shuffle=True, random_state=SEED)
     results = {"n_hospitals": int(len(df)), "n_features_original": int(X_base.shape[1]),
               "n_features_final": int(X_full.shape[1])}
@@ -179,7 +179,7 @@ def main():
     imp.to_csv(OUT / "feature_importance.csv", index=False)
 
     joblib.dump({"model": best, "features": list(X_full.columns)},
-                ROOT / "IMSE_586_Project_Code" / "best_model.pkl", compress=3)
+                ROOT / "models" / "best_model.pkl", compress=3)
     (OUT / "metrics.json").write_text(json.dumps(results, indent=2))
     print(json.dumps(results, indent=2))
     print(imp.head(12).to_string(index=False))

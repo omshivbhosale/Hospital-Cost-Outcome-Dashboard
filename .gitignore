@@ -24,4 +24,4 @@ Thumbs.db
 
 # Model artifacts (large binaries — regenerate via notebook)
 # Uncomment if you don't want to track the model pickle:
-# IMSE_586_Project_Code/best_model.pkl
+# models/best_model.pkl
